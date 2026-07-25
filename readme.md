@@ -5,4 +5,72 @@ no futuro, para ser incluido novas estruturas ou conteudos relacionados à Estru
 
 ---
 
-- Para compilar: Todos os diretorios tem um readme com o comando para execução do programa de teste.
+## Para compilar e testar codigos escritos em C
+
+* Antes de iniciar, é necessario ter um compilador instalado. Voce pode adquiri-lo seguindo as intruções desse [link](https://code.visualstudio.com/docs/cpp/config-mingw)
+* Para todas esses comandos de compilação, sempre faça no diretorio raiz do repositorio
+* Após a compilação, surgirá um executavel *a.exe* na raiz do diretorio. Basta executa-lo para fazer o teste
+
+> **Caso você esteja utilizando Windows**:
+> ```
+> Pode ser que o Device Guard bloqueie a execução dos testes. Uma das formas de solucionar isso é acessando as configurações de segurança e desativando o Controle Inteligente de Aplicativos:
+>
+> Segurança do Windows
+>          |--> Controle de aplicativos e do navegador
+>                                   |--> Controle Inteligente de Aplicativos
+> ```
+
+### Stack
+> ```bash
+>   gcc stack/stack.c tests/testStack.c
+> ```
+
+### Simply Linked List
+> ```bash
+>   gcc simpy_linked_list/node/node.c simpy_linked_list/list/list.c tests/testSimplyList.c
+> ```
+
+### Queue
+> ```bash
+>   gcc queue/node/Node.c queue/queue/Queue.c tests/testQueue.c
+> ```
+
+### Doubly Linked List
+> ```bash
+>   gcc doubly_linked_list/node/node.c doubly_linked_list/doublyList/doublyList.c tests/testDoublyList.c
+> ```
+
+### Bubble Sort
+> ```bash
+>   gcc bubble_sort/bubbleSort.c
+> ```
+
+## Para compilar e testar codigos escritos em Java
+
+* Antes de iniciar, você precisa ter instalado:
+    * Java Development kit (JDK) (Pode ser instalado [aqui](https://www.oracle.com/java/technologies/downloads/))
+
+## ArrayList
+
+* Mude seu diretorio atual:
+> ```bash
+>   cd ArrayList
+> ```
+
+* compile os 2 arquivos .java (Serão gerados 2 arquivos .class):
+> ```bash
+>   javac *.java
+> ```
+
+* execute apenas o arquivo com o metodo principal (App.class):
+> ```bash
+>   java App
+> ```
+
+## Contribuição
+
+Caso esteja encarando alguma dificuldade para testar, ou deseja reportar um bug encontrado, ou outros comentarios relevantes ao projeto, pode me contatar pelo email registrado no perfil.
+
+## Licenças
+
+Para duvidas em relação à licença e direitos autorais, acesse o arquivo `License`, presente no diretorio raiz do projeto.
