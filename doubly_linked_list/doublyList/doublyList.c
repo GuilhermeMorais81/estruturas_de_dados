@@ -1,4 +1,4 @@
-#include "list.h"
+#include "doublyList.h"
 
 List *newList() {
     List *new = (List *) malloc(sizeof(List));

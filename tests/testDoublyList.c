@@ -1,6 +1,10 @@
-#include "list/list.h"
-#include "../testlib.h"
+#include "../doubly_linked_list/doublyList/doublyList.h"
+#include <time.h>
+#define COLOR_GREEN "\x1b[32m"
+#define COLOR_RESET "\x1b[0m"
 
+int receiveInput();
+void explainOptions();
 void selectOption(int option, List *listA);
 int selectTarget();
 
