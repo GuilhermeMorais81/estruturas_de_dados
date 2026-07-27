@@ -5,13 +5,11 @@ typedef struct List {
 } List;
 
 List *newList();
-bool isEmpty(List *list);
-void addFirst(List *list, int newEL);
-void addEnd(List *list, int newEl);
-int removeFirst(List *list);
-int removeEnd(List *list);
-bool printList(List *list);
+bool isEmpty(const List *list);
+bool addFirst(List *list, int newEL);
+bool addEnd(List *list, int newEl);
+bool removeFirst(List *list, int *out_value);
+bool removeEnd(List *list, int *out_value);
+void printList(const List *list);
 bool removeByValue(List *list, int target);
-bool isFirstValue(List *list, int target);
-bool isLastValue(List *list, int target);
-bool freeList(List *list);
+void freeList(List *list);
