@@ -13,6 +13,10 @@ int main(int argc, char const *argv[])
     Stack *stackA;
     srand(time(0)); 
     stackA = newStack(20);
+    if(!stackA) {
+        printf("Failed to allocate stack...");
+        exit(EXIT_FAILURE);
+    }
     int option = 3;
     while(option != 0) {
         option = receiveInput();
@@ -37,7 +41,6 @@ void selectOption(int option, Stack *stackA) {
         break;
         case 2:
             if(pop(stackA, &popped)) printf(COLOR_GREEN"%d Was Popped\n"COLOR_RESET, popped);
-            else printf("Is empty...\n");
         default:
         break;
     }

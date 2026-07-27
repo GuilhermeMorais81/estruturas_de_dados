@@ -1,47 +1,58 @@
 #include "stack.h"
 
-Stack *newStack(int capacity) {
+Stack *newStack(size_t capacity) {
+    if(capacity == 0) return NULL;
     Stack *new = (Stack *) malloc(sizeof(Stack));
+    if(!new) return NULL;
     new->elements = (int *) malloc(sizeof(int) * capacity);
+    if(!new->elements) {
+        free(new);
+        return NULL;
+    }
     new->capacity = capacity;
     new->top = 0;
     return new;
 }
 
-bool isEmpty(Stack *stack) {
+bool isEmpty(const Stack *stack) {
+    if(!stack) return NULL;
     return stack->top == 0;
 }
 
-bool isFull(Stack *stack) {
+bool isFull(const Stack *stack) {
+    if(!stack) return NULL;
     return stack->capacity == stack->top;
 }
 
 bool push(Stack *stack, int newEl) {
-    if(isFull(stack)) return false;
+    if(!stack || isFull(stack)) return false;
     stack->elements[stack->top++] = newEl;
     return true;
 }
 
 bool pop(Stack *stack, int *popped) {
-    if(isEmpty(stack)) return false;
+    if(!stack || isEmpty(stack)) return false;
     *popped = stack->elements[--stack->top];
     return true;
 }
 
-int length(Stack *stack) {
+size_t length(const Stack *stack) {
+    if(!stack) return 0;
     return stack->top;
 }
 
-bool printStack(Stack *stack) {
-    if(isEmpty(stack)) return false;
-    for(int i = length(stack) - 1; i >= 0; i--) printf("%d | ", stack->elements[i]);
-    printf("\n");
-    return true;
+void printStack(const Stack *stack) {
+    if(!stack || isEmpty(stack)) {
+        printf("Empty\n");
+    }
+    else {
+        for(int i = length(stack) - 1; i >= 0; i--) printf("%d | ", stack->elements[i]);
+        printf("\n");
+    }
 }
 
-bool freeStack(Stack *stack) {
-    if(stack == NULL) return false;
+void freeStack(Stack *stack) {
+    if(!stack) return;
     free(stack->elements);
     free(stack);
-    return true;
 }
