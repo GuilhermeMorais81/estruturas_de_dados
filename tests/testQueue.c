@@ -1,10 +1,6 @@
 #include "../queue/queue/Queue.h"
-#include <time.h>
-#define COLOR_GREEN "\x1b[32m"
-#define COLOR_RESET "\x1b[0m"
+#include "testLib.h"
 
-int receiveInput();
-void explainOptions();
 void selectOption(int option, Queue *queueA);
 
 int main(int argc, char const *argv[])
@@ -20,7 +16,7 @@ int main(int argc, char const *argv[])
     while(option != 0) {
         option = receiveInput();
         selectOption(option, queueA);
-        printQueue(queueA);
+        if(doNewTest(option, 2)) printQueue(queueA);
     }
     return 0;
 }
@@ -37,12 +33,6 @@ void selectOption(int option, Queue *queueA) {
         default:
             break;
     }
-}
-
-int receiveInput() {
-    int option;
-    scanf("%d", &option);
-    return option;
 }
 
 void explainOptions() {

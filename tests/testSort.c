@@ -2,14 +2,10 @@
 #include <stdlib.h>
 #include <stdbool.h>
 #include "../sortingMethods/sortMethods.h"
-#define COLOR_GREEN "\x1b[32m"
-#define COLOR_RESET "\x1b[0m"
+#include "testLib.h"
 
-void explainOptions();
-int receiveInput();
 void selectOption(int option, Array *array);
 int askArrayLen();
-bool doNewTest(int option);
 void prepareArray(Array **array);
 
 int main(int argc, char const *argv[])
@@ -20,7 +16,7 @@ int main(int argc, char const *argv[])
     {
         explainOptions();
         option = receiveInput();
-        if(doNewTest(option)) {
+        if(doNewTest(option, 2)) {
             prepareArray(&array);
             printf(COLOR_GREEN"Unsorted Array\n"COLOR_RESET);
             printArray(array);
@@ -42,12 +38,6 @@ void explainOptions() {
     printf("0 - to exit\n");
 }
 
-int receiveInput() {
-    int input;
-    scanf("%d", &input);
-    return input;
-}
-
 int askArrayLen() {
     printf(COLOR_GREEN"Select the length of the array:\n"COLOR_RESET);
     int size = receiveInput();
@@ -61,10 +51,6 @@ int askArrayLen() {
 void selectOption(int option, Array *array) {
     if(option == 1) bubbleSort(array);
     else if(option == 2) quickSort(array, 0, array->length - 1);
-}
-
-bool doNewTest(int option) {
-    return option == 1 || option == 2;
 }
 
 void prepareArray(Array **array) {

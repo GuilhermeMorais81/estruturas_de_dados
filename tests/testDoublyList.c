@@ -1,10 +1,6 @@
 #include "../doubly_linked_list/doublyList/doublyList.h"
-#include <time.h>
-#define COLOR_GREEN "\x1b[32m"
-#define COLOR_RESET "\x1b[0m"
+#include "testLib.h"
 
-int receiveInput();
-void explainOptions();
 void selectOption(int option, List *listA);
 int selectTarget();
 
@@ -22,16 +18,10 @@ int main(int argc, char const *argv[])
     while(option != 0) {
         option = receiveInput();
         selectOption(option, listA);
-        printList(listA);
+        if(doNewTest(option, 5)) printList(listA);
     }
     freeList(listA);
     return 0;
-}
-
-int receiveInput() {
-    int input;
-    scanf("%d", &input);
-    return input;
 }
 
 void selectOption(int option, List *listA) {
@@ -49,7 +39,7 @@ void selectOption(int option, List *listA) {
             break;
         case 4:
             if(removeEnd(listA, &popped)) 
-                printf(COLOR_GREEN"%d was removed first\n"COLOR_RESET, popped);
+                printf(COLOR_GREEN"%d was removed end\n"COLOR_RESET, popped);
             break;
         case 5:
             int target = selectTarget();

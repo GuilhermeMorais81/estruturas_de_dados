@@ -1,10 +1,6 @@
 #include "../stack/stack.h"
-#include <time.h>
-#define COLOR_GREEN "\x1b[32m"
-#define COLOR_RESET "\x1b[0m"
+#include "testLib.h"
 
-int receiveInput();
-void explainOptions();
 void selectOption(int option, Stack *stackA);
 
 int main(int argc, char const *argv[])
@@ -21,16 +17,10 @@ int main(int argc, char const *argv[])
     while(option != 0) {
         option = receiveInput();
         selectOption(option, stackA);
-        printStack(stackA);
+        if(doNewTest(option, 5)) printStack(stackA);
     }
     freeStack(stackA);
     return 0;
-}
-
-int receiveInput() {
-    int input;
-    scanf("%d", &input);
-    return input;
 }
 
 void selectOption(int option, Stack *stackA) {
