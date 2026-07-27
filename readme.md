@@ -5,13 +5,18 @@ no futuro, para ser incluido novas estruturas ou conteudos relacionados à Estru
 
 ---
 
+## Antes de Utilizar
+
+A maioria das estruturas de dados desse repositorio, como as Linked Lists, não possuem limite de tamanho, de forma que pode ser alocado quantos items quiser de acordo com a capacidade atual de memoria RAM do computador do usuario. Se essa capacidade for esgotada, podem ser observado problemas como delay na maquina ou até encerramento abrupto do programa. Não são problemas graves, mas recomenda-se evitar<br>
+O teste de sorteamento de metodos também permite que seja escolhido o tamanho do array a ser ordenado, e numeros muitos grandes podem causar o mesmo problema, portanto, *tome cuidado para não esgotar os recursos do computador ao aumentar a capacidade dessas estruturas. O desenvolvedor dos testes não se responsabiliza por eventuais problemas em decorrencia disso*
+
 ## Para compilar e testar codigos escritos em C
 
-* Antes de iniciar, é necessario ter um compilador instalado. Voce pode adquiri-lo seguindo as intruções desse [link](https://code.visualstudio.com/docs/cpp/config-mingw)
+* Antes de iniciar, é necessario ter um compilador instalado. Pode ser adquirido seguindo as intruções desse [link](https://code.visualstudio.com/docs/cpp/config-mingw)
 * Para todas esses comandos de compilação, sempre faça no diretorio raiz do repositorio
 * Após a compilação, surgirá um executavel *a.exe* na raiz do diretorio. Basta executa-lo para fazer o teste
 
-> **Caso você esteja utilizando Windows**:
+> **Caso esteja utilizando Windows**:
 > ```
 > Pode ser que o Device Guard bloqueie a execução dos testes. Uma das formas de solucionar isso é acessando as configurações de segurança e desativando o Controle Inteligente de Aplicativos:
 >
@@ -40,14 +45,14 @@ no futuro, para ser incluido novas estruturas ou conteudos relacionados à Estru
 >   gcc doubly_linked_list/node/node.c doubly_linked_list/doublyList/doublyList.c tests/testDoublyList.c
 > ```
 
-### Bubble Sort
+### Sorting Methods
 > ```bash
->   gcc bubble_sort/bubbleSort.c
+>   gcc sortingMethods/arrayUtilities.c sortingMethods/sortMethods.c tests/testSort.c
 > ```
 
 ## Para compilar e testar codigos escritos em Java
 
-* Antes de iniciar, você precisa ter instalado:
+* Antes de iniciar, é necessario ter instalado:
     * Java Development kit (JDK) (Pode ser instalado [aqui](https://www.oracle.com/java/technologies/downloads/))
 
 ## ArrayList
