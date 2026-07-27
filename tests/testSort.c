@@ -69,5 +69,9 @@ bool doNewTest(int option) {
 
 void prepareArray(Array **array) {
     *array = newArray(askArrayLen());
+    if(!*array) {
+        printf("Array allocation failed");
+        exit(EXIT_FAILURE);
+    }
     fillArray(*array);
 }

@@ -2,7 +2,12 @@
 
 Array *newArray(int length) {
     Array *new = (Array *) malloc(sizeof(Array));
+    if(!new) return NULL;
     new->elements = (int *) malloc(sizeof(int) * length);
+    if(!new->elements) {
+        free(new);
+        return NULL;
+    }
     new->length = length;
     return new; 
 }
