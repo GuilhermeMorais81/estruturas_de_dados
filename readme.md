@@ -27,27 +27,27 @@ O teste de sorteamento de metodos também permite que seja escolhido o tamanho d
 
 ### Stack
 > ```bash
->   gcc stack/stack.c tests/testStack.c
+>   gcc stack/stack.c tests/testLib.c tests/testStack.c
 > ```
 
 ### Simply Linked List
 > ```bash
->   gcc simpy_linked_list/node/node.c simpy_linked_list/list/list.c tests/testSimplyList.c
+>   gcc simpy_linked_list/node/node.c simpy_linked_list/list/list.c tests/testLib.c tests/testSimplyList.c
 > ```
 
 ### Queue
 > ```bash
->   gcc queue/node/Node.c queue/queue/Queue.c tests/testQueue.c
+>   gcc queue/node/Node.c queue/queue/Queue.c tests/testLib.c tests/testQueue.c
 > ```
 
 ### Doubly Linked List
 > ```bash
->   gcc doubly_linked_list/node/node.c doubly_linked_list/doublyList/doublyList.c tests/testDoublyList.c
+>   gcc doubly_linked_list/node/node.c doubly_linked_list/doublyList/doublyList.c tests/testLib.c tests/testDoublyList.c
 > ```
 
 ### Sorting Methods
 > ```bash
->   gcc sortingMethods/arrayUtilities.c sortingMethods/sortMethods.c tests/testSort.c
+>   gcc sortingMethods/arrayUtilities.c sortingMethods/sortMethods.c tests/testLib.c tests/testSort.c
 > ```
 
 ## Para compilar e testar codigos escritos em Java
