@@ -15,6 +15,10 @@ int main(int argc, char const *argv[])
     srand(time(0));
     int option = 6;
     listA = newList();
+    if(!listA) {
+        printf("Failed allocation for List");
+        exit(EXIT_FAILURE);
+    }
     while(option != 0) {
         option = receiveInput();
         selectOption(option, listA);
@@ -31,25 +35,26 @@ int receiveInput() {
 }
 
 void selectOption(int option, List *listA) {
+    int popped;
     switch(option) {
         case 1:
-            addFirst(listA, rand() % 10);
+            if(!addFirst(listA, rand() % 10)) printf("Fail in allocatting new node\n");
             break;
         case 2:
-            addEnd(listA, rand() % 10);
+            if(!addEnd(listA, rand() % 10)) printf("Fail in allocatting new node\n");
             break;
         case 3:
-            if(!isEmpty(listA)) printf(COLOR_GREEN"%d was removed first\n"COLOR_RESET, removeFirst(listA));
-            else printf(COLOR_GREEN"EMPTY"COLOR_RESET);
+            if(removeFirst(listA, &popped)) 
+                printf(COLOR_GREEN"%d was removed first\n"COLOR_RESET, popped);
             break;
         case 4:
-            if(!isEmpty(listA)) printf(COLOR_GREEN"%d was removed End\n"COLOR_RESET, removeEnd(listA));
-            else printf(COLOR_GREEN"EMPTY\n"COLOR_RESET);
+            if(removeEnd(listA, &popped)) 
+                printf(COLOR_GREEN"%d was removed first\n"COLOR_RESET, popped);
             break;
         case 5:
             int target = selectTarget();
             if(removeByValue(listA, target)) printf(COLOR_GREEN"%d was removed\n"COLOR_RESET, target);
-            else printf(COLOR_GREEN"Not Found...\n"COLOR_RESET);
+            else printf(COLOR_GREEN"Value not found...\n"COLOR_RESET);
             break;
         default:
             break;
