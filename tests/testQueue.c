@@ -12,8 +12,11 @@ int main(int argc, char const *argv[])
     explainOptions();
     srand(time(0));
     int option = 3;
-    Queue *queueA;
-    newQueue(queueA);
+    Queue *queueA = newQueue();
+    if(!queueA) {
+        printf("fail in allocating queue");
+        exit(EXIT_FAILURE);
+    }
     while(option != 0) {
         option = receiveInput();
         selectOption(option, queueA);
@@ -25,11 +28,11 @@ int main(int argc, char const *argv[])
 void selectOption(int option, Queue *queueA) {
     switch(option) {
         case 1:
-            enqueue(queueA, rand() % 10);
+            if(!enqueue(queueA, rand() % 10)) printf("fail in allocating new node\n");
             break;
         case 2:
-            if(!isEmpty(queueA)) printf(COLOR_GREEN"%d was removed: \n"COLOR_RESET, dequeue(queueA));
-            else printf(COLOR_GREEN"Empty...\n"COLOR_RESET);
+            int popped;
+            if(dequeue(queueA, &popped)) printf(COLOR_GREEN"%d was removed: \n"COLOR_RESET, popped);
             break;
         default:
             break;

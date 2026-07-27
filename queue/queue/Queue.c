@@ -1,43 +1,53 @@
 #include "Queue.h"
 
-void newQueue(Queue *queue) {
+Queue *newQueue() {
+    Queue *queue = (Queue *) malloc(sizeof(Queue));
+    if(!queue) return NULL;
     queue->head = NULL;
     queue->tail = NULL;
+    return queue;
 }
 
-int isEmpty(Queue *queue) {
+bool isEmpty(const Queue *queue) {
+    if(!queue) return true;
     return queue->head == NULL;
 }
 
-void enqueue(Queue *queue, int newEl) {
+bool enqueue(Queue *queue, int newEl) {
+    if(!queue) return false;
     Node *new = newNode(newEl);
+    if(!new) return false;
     if(isEmpty(queue)) queue->head = new;
     else queue->tail->next = new;
     queue->tail = new;
-}
-
-int dequeue(Queue *queue) {
-    Node *adressC = queue->head;
-    int infoC = queue->head->info;
-    queue->head = queue->head->next;
-    if(queue->head == NULL) queue->tail = NULL;
-    free(adressC);
-    return infoC;
-}
-
-bool printQueue(Queue *queue) {
-    if(isEmpty(queue)) return false;
-    Node *runner = queue->head;
-    while(runner != NULL) {
-        printf("%d -> ", runner->info);
-        runner = runner->next;
-    }
-    printf("NULL\n");
     return true;
 }
 
-bool freeQueue(Queue *queue) {
-    if(queue == NULL) return false;
+bool dequeue(Queue *queue, int *out_value) {
+    if(!queue || isEmpty(queue) || !out_value) return false;
+    Node *addressCopy = queue->head;
+    int infoCopy = queue->head->info;
+    queue->head = queue->head->next;
+    if(queue->head == NULL) queue->tail = NULL;
+    free(addressCopy);
+    *out_value = infoCopy;
+    return true;
+}
+
+void printQueue(const Queue *queue) {
+    if(!queue || isEmpty(queue)) printf("Empty\n");
+    else {
+        Node *runner = queue->head;
+        while(runner != NULL) {
+            printf("%d -> ", runner->info);
+            runner = runner->next;
+        }
+        printf("NULL\n");
+    }
+}
+
+void freeQueue(Queue *queue) {
+    if(!queue) return;
     Node * runner = queue->head;
     Node *target;
     while(runner != NULL) {
@@ -46,5 +56,4 @@ bool freeQueue(Queue *queue) {
         free(target);
     }
     free(queue);
-    return true;
 }
