@@ -1,4 +1,4 @@
-#include "../simpy_linked_list/list/list.h" 
+#include "../simply_linked_list/list/list.h" 
 #include "testLib.h"
 
 void selectOption(int option, List *listA);

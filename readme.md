@@ -32,7 +32,7 @@ O teste de sorteamento de metodos também permite que seja escolhido o tamanho d
 
 ### Simply Linked List
 > ```bash
->   gcc simpy_linked_list/node/node.c simpy_linked_list/list/list.c tests/testLib.c tests/testSimplyList.c
+>   gcc simply_linked_list/node/node.c simply_linked_list/list/list.c tests/testLib.c tests/testSimplyList.c
 > ```
 
 ### Queue
