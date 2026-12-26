@@ -74,7 +74,7 @@ O teste de sorteamento de metodos também permite que seja escolhido o tamanho d
 
 ## Contribuição
 
-Caso esteja encarando alguma dificuldade para testar, ou deseja reportar um bug encontrado, ou outros comentarios relevantes ao projeto, pode me contatar pelo email registrado no perfil.
+Caso você deseje reportar um bug, possiveis funcionalidades novas ou fazer comentarios relevantes relacionados ao sistema, sinta-se a vontade em abrir um issue nesse repositorio.
 
 ## Licenças
 
